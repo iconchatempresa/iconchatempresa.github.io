@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="IconChat Empresa apresenta o RecuperaZap: sistema de recuperação de orçamentos parados no WhatsApp para empresas locais. Implantação em 48h.">
+<meta name="author" content="IconChat Empresa">
+<meta property="og:site_name" content="IconChat Empresa">
+<meta property="og:title" content="IconChat Empresa — RecuperaZap: recupere orçamentos parados no WhatsApp">
+<meta property="og:description" content="RecuperaZap, da IconChat Empresa: sistema de recuperação de orçamentos parados no WhatsApp para empresas locais. Implantação em 48h.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#06150d">
+<link rel="icon" href="data:,">
+<script>if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('js-anim')}</script>
+<title>IconChat Empresa — RecuperaZap: orçamentos parados no WhatsApp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f2f6f1; --surface:#ffffff; --surface2:#e7efe6;
+  --ink:#0a1f14; --muted:#4c6255; --line:#d5e0d4;
+  --deep:#06150d; --deep2:#0b2417; --deep-line:rgba(255,255,255,.14);
+  --green:#16a34a; --green-bright:#25d366; --lime:#b8f169; --amber:#f5b83d; --red:#e4572e;
+  --on-deep:#f2fbf3; --on-deep-muted:#a9c4ae;
+  --radius:20px; --shadow:0 24px 60px rgba(6,21,13,.16);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#07120c; --surface:#0d2015; --surface2:#12291a; --ink:#edf7ee; --muted:#a9c4ae; --line:#1e3a28; --shadow:0 24px 60px rgba(0,0,0,.45); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Archivo",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{font-family:"Bricolage Grotesque","Archivo",sans-serif;line-height:1.04;letter-spacing:-.02em;margin:0}
+p{margin:0}
+a{color:inherit}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.mono{font-family:"IBM Plex Mono",monospace}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--green);display:flex;align-items:center;gap:.6rem}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--green-bright);border-radius:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:52px;padding:.85rem 1.5rem;border-radius:999px;font-weight:800;font-size:1rem;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s ease,background .15s ease}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--green-bright);color:#04150a}
+.btn-primary:hover{background:var(--lime)}
+.btn-ghost{background:transparent;color:var(--on-deep);border-color:var(--deep-line)}
+.btn-ghost:hover{border-color:var(--lime);color:var(--lime)}
+.btn-dark{background:var(--deep);color:#fff}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* ---------- HERO ---------- */
+.hero{background:radial-gradient(900px 520px at 85% -10%,rgba(37,211,102,.28),transparent 60%),radial-gradient(700px 500px at -10% 110%,rgba(184,241,105,.14),transparent 55%),linear-gradient(160deg,var(--deep2),var(--deep) 65%);color:var(--on-deep);overflow:hidden}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem 0}
+.brand{display:flex;align-items:center;gap:.75rem;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.45rem;letter-spacing:-.01em;text-decoration:none;min-height:52px;line-height:1.05}
+.brand-mark{width:46px;height:46px;border-radius:14px;background:var(--green-bright);display:grid;place-items:center;color:#04150a;flex:none}
+.brand-mark svg{width:26px;height:26px}
+.brand em{font-style:normal;color:var(--lime)}
+.brand small{display:block;font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:.62rem;letter-spacing:.18em;color:var(--on-deep-muted);text-transform:uppercase;margin-top:.28rem}
+.nav-links{display:flex;gap:1.6rem;align-items:center}
+.nav-links a{text-decoration:none;font-weight:600;font-size:.95rem;color:var(--on-deep-muted);padding:.6rem 0}
+.nav-links a:hover{color:#fff}
+.nav .btn{min-height:46px;padding:.6rem 1.2rem;font-size:.95rem}
+.nav-links a.btn-primary{color:#04150a}
+.nav-links a.btn-primary:hover{color:#04150a}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:3.5rem;align-items:center;padding:3.2rem 0 4.5rem}
+.hero .eyebrow{color:var(--lime)}
+.hero h1{font-size:clamp(2.6rem,6vw,4.4rem);font-weight:800;margin:1.1rem 0 1.2rem}
+.hero h1 .strike{color:var(--on-deep-muted);text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:.09em}
+.hero h1 .hl{color:var(--lime)}
+.hero-sub{font-size:1.18rem;color:var(--on-deep-muted);max-width:34rem}
+.hero-sub strong{color:#fff}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:.8rem;margin:2rem 0 1.6rem}
+.hero-proof{display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;font-size:.92rem;color:var(--on-deep-muted);font-weight:600}
+.hero-proof span{display:inline-flex;gap:.45rem;align-items:center}
+.hero-proof svg{width:17px;height:17px;color:var(--green-bright)}
+
+/* phone mockup (interface desenhada em código) */
+.phone-stage{position:relative;display:flex;justify-content:center}
+.phone{width:min(360px,100%);background:#0b141a;border:1px solid rgba(255,255,255,.16);border-radius:38px;padding:12px;box-shadow:0 40px 90px rgba(0,0,0,.55);transform:rotate(1.5deg)}
+.phone-screen{background:#0e1a12;border-radius:28px;overflow:hidden}
+.phone-head{display:flex;align-items:center;gap:.7rem;padding:.9rem 1rem;background:#132419;border-bottom:1px solid rgba(255,255,255,.08)}
+.avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--green-bright),#128c7e);display:grid;place-items:center;font-weight:800;color:#04150a;font-size:.95rem;flex:none}
+.phone-head b{display:block;font-size:.95rem;line-height:1.2}
+.phone-head small{color:var(--lime);font-size:.75rem;font-weight:600}
+.chat{padding:1rem .9rem 1.1rem;display:flex;flex-direction:column;gap:.55rem;background:radial-gradient(300px 200px at 90% 0,rgba(37,211,102,.12),transparent),#0e1a12}
+.bubble{max-width:82%;padding:.6rem .8rem;border-radius:14px;font-size:.88rem;line-height:1.45}
+.bubble small{display:block;text-align:right;font-size:.66rem;opacity:.65;margin-top:.2rem}
+.b-in{background:#1c2f22;color:#e8f5e9;border-bottom-left-radius:4px;align-self:flex-start}
+.b-out{background:#14532d;color:#eaffef;border-bottom-right-radius:4px;align-self:flex-end}
+.b-follow{background:#123524;border:1px dashed rgba(184,241,105,.55);color:#eaffef;align-self:flex-end}
+.tag-row{display:flex;flex-wrap:wrap;gap:.4rem;padding:.75rem .9rem;background:#0a1710;border-top:1px solid rgba(255,255,255,.07)}
+.tag{font-family:"IBM Plex Mono",monospace;font-size:.68rem;font-weight:600;padding:.3rem .6rem;border-radius:999px;border:1px solid}
+.tag-a{color:#8ecbff;border-color:rgba(142,203,255,.5)}
+.tag-b{color:var(--amber);border-color:rgba(245,184,61,.55)}
+.tag-c{color:var(--lime);border-color:rgba(184,241,105,.6);background:rgba(184,241,105,.1)}
+.float-card{position:absolute;z-index:3;background:#fff;color:#0a1f14;border-radius:16px;padding:.8rem 1rem;box-shadow:0 20px 45px rgba(0,0,0,.4);font-size:.85rem;max-width:220px}
+.float-card b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.05rem;display:block}
+.float-1{left:0;top:34px;transform:rotate(-3deg)}
+.float-2{right:-4px;bottom:44px;transform:rotate(2.5deg)}
+.float-card .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green-bright);margin-right:.4rem}
+.timeline{display:flex;gap:.5rem;margin-top:.45rem}
+.timeline span{font-family:"IBM Plex Mono",monospace;font-size:.68rem;font-weight:600;background:#e7f6e9;color:#14532d;padding:.25rem .55rem;border-radius:999px}
+
+/* ---------- SECTIONS ---------- */
+section{padding:4.8rem 0}
+.sec-head{max-width:44rem;margin-bottom:2.6rem}
+.sec-head h2{font-size:clamp(2rem,4.4vw,3rem);font-weight:800;margin:.9rem 0 .8rem}
+.sec-head p{color:var(--muted);font-size:1.08rem}
+
+/* problema */
+.leaks{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.leak{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.7rem}
+.leak .num{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--red);font-size:.85rem}
+.leak h3{font-size:1.35rem;margin:.7rem 0 .55rem}
+.leak p{color:var(--muted)}
+.leak .scene{margin-top:1.1rem;background:var(--surface2);border-radius:12px;padding:.85rem 1rem;font-size:.92rem;font-style:italic;color:var(--muted)}
+
+/* calculadora */
+.calc{background:linear-gradient(150deg,var(--deep2),var(--deep));color:var(--on-deep);border-radius:28px;padding:2.6rem;display:grid;grid-template-columns:1fr 1fr;gap:2.8rem;align-items:center}
+.calc h2{font-size:clamp(1.8rem,3.6vw,2.5rem);font-weight:800;margin:.8rem 0 .7rem}
+.calc .eyebrow{color:var(--lime)}
+.calc p{color:var(--on-deep-muted)}
+.calc-fields{display:flex;flex-direction:column;gap:1.3rem}
+.field label{display:flex;justify-content:space-between;font-weight:700;font-size:.95rem;margin-bottom:.45rem}
+.field label output{font-family:"IBM Plex Mono",monospace;color:var(--lime)}
+.field input[type=range]{width:100%;accent-color:var(--green-bright);min-height:36px;cursor:pointer}
+.calc-result{background:rgba(255,255,255,.06);border:1px solid var(--deep-line);border-radius:18px;padding:1.4rem}
+.calc-result small{font-family:"IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;font-size:.7rem;color:var(--on-deep-muted)}
+.calc-result .value{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(2.2rem,5vw,3.2rem);font-weight:800;color:var(--lime);line-height:1.1}
+.calc-result p{font-size:.9rem;margin-top:.4rem}
+
+/* como funciona */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;counter-reset:step}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.7rem;position:relative}
+.step::before{counter-increment:step;content:"0" counter(step);font-family:"Bricolage Grotesque",sans-serif;font-size:2.6rem;font-weight:800;color:transparent;-webkit-text-stroke:1.5px var(--green);display:block;line-height:1;margin-bottom:1rem}
+.step h3{font-size:1.22rem;margin-bottom:.5rem}
+.step p{color:var(--muted);font-size:.97rem}
+.step .when{display:inline-block;margin-top:1rem;font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;background:var(--surface2);padding:.3rem .65rem;border-radius:999px}
+
+/* recebe */
+.receive-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.check-list{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+.check-list li{display:flex;gap:.9rem;padding:1rem 1.1rem;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.check-list svg{width:24px;height:24px;flex:none;color:var(--green);margin-top:.1rem}
+.check-list b{display:block}
+.check-list span{color:var(--muted);font-size:.95rem}
+.sheet{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.sheet-head{padding:1.1rem 1.3rem;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.sheet-head b{font-family:"Bricolage Grotesque",sans-serif}
+.sheet-head span{font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:var(--muted)}
+.sheet table{width:100%;border-collapse:collapse;font-size:.93rem}
+.sheet th{text-align:left;font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:.7rem 1.3rem;border-bottom:1px solid var(--line)}
+.sheet td{padding:.85rem 1.3rem;border-bottom:1px solid var(--line)}
+.sheet tr:last-child td{border-bottom:0}
+.pill{display:inline-block;font-size:.74rem;font-weight:700;padding:.22rem .6rem;border-radius:999px}
+.pill-wait{background:#fdf0d5;color:#8a5a00}
+.pill-today{background:#dcf5e3;color:#14532d}
+.pill-done{background:var(--surface2);color:var(--muted)}
+@media (prefers-color-scheme: dark){.pill-wait{background:#3a2c07;color:#f5c86b}.pill-today{background:#123524;color:#8fe6ae}}
+.sheet-foot{padding:1rem 1.3rem;background:var(--surface2);font-size:.9rem;color:var(--muted)}
+.sheet-foot b{color:var(--ink)}
+
+/* antes/depois */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.vs-card{border-radius:var(--radius);padding:2rem;border:1px solid var(--line);background:var(--surface)}
+.vs-card.after{background:linear-gradient(150deg,var(--deep2),var(--deep));color:var(--on-deep);border-color:transparent}
+.vs-card h3{font-size:1.4rem;margin-bottom:1.1rem}
+.vs-card ul{list-style:none;margin:0;padding:0;display:grid;gap:.75rem}
+.vs-card li{display:flex;gap:.65rem;align-items:flex-start}
+.vs-card svg{width:20px;height:20px;flex:none;margin-top:.15rem}
+.vs-card.before svg{color:var(--red)}
+.vs-card.before li{color:var(--muted)}
+.vs-card.after svg{color:var(--green-bright)}
+.vs-card.after li{color:var(--on-deep-muted)}
+.vs-card.after li b{color:#fff}
+
+/* planos */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;align-items:stretch}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:2rem;display:flex;flex-direction:column}
+.plan.featured{background:linear-gradient(160deg,var(--deep2),var(--deep));color:var(--on-deep);border-color:transparent;box-shadow:var(--shadow);position:relative}
+.plan .badge{position:absolute;top:-14px;left:2rem;background:var(--lime);color:#04150a;font-family:"IBM Plex Mono",monospace;font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:.35rem .8rem;border-radius:999px}
+.plan h3{font-size:1.3rem}
+.plan .desc{color:var(--muted);font-size:.95rem;margin:.5rem 0 1.3rem}
+.plan.featured .desc{color:var(--on-deep-muted)}
+.price{display:flex;align-items:baseline;gap:.4rem;margin-bottom:1.4rem}
+.price .cur{font-weight:700}
+.price .amt{font-family:"Bricolage Grotesque",sans-serif;font-size:3rem;font-weight:800;line-height:1}
+.price .per{color:var(--muted);font-size:.9rem;font-weight:600}
+.plan.featured .per{color:var(--on-deep-muted)}
+.plan ul{list-style:none;margin:0 0 1.8rem;padding:0;display:grid;gap:.65rem;font-size:.96rem;flex:1}
+.plan li{display:flex;gap:.6rem;align-items:flex-start}
+.plan li svg{width:19px;height:19px;flex:none;color:var(--green);margin-top:.15rem}
+.plan.featured li svg{color:var(--green-bright)}
+.plan .btn{width:100%}
+.plan .direct-alt{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:.35rem;font-weight:700;font-size:.95rem;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.plan.featured .direct-alt{color:var(--on-deep-muted)}
+.plan .direct-alt:hover{color:var(--lime)}
+.plan-note{margin-top:1.4rem;color:var(--muted);font-size:.92rem;text-align:center}
+.entry{margin-top:1.1rem;background:var(--surface2);border:1px dashed var(--line);border-radius:var(--radius);padding:1.5rem 1.8rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between}
+.entry b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.15rem;display:block}
+.entry p{color:var(--muted);font-size:.95rem;max-width:36rem}
+.entry .btn{min-height:48px}
+
+/* quem implanta */
+.owner{display:grid;grid-template-columns:.85fr 1.15fr;gap:3rem;align-items:center}
+.photo-slot{aspect-ratio:4/5;border-radius:24px;background:radial-gradient(420px 300px at 85% -10%,rgba(37,211,102,.35),transparent 60%),linear-gradient(160deg,var(--deep2),var(--deep));color:var(--on-deep);display:flex;flex-direction:column;justify-content:space-between;gap:1.4rem;padding:2.1rem;box-shadow:var(--shadow)}
+.founder-top{display:flex;align-items:center;gap:.75rem;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.25rem}
+.founder-top em{font-style:normal;color:var(--lime)}
+.founder-top .brand-mark{width:42px;height:42px;border-radius:12px}
+.founder-top .brand-mark svg{width:24px;height:24px}
+.founder-quote{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(1.7rem,3.4vw,2.3rem);font-weight:800;line-height:1.12;letter-spacing:-.02em}
+.founder-quote .hl{color:var(--lime)}
+.photo-slot>p{color:var(--on-deep-muted);font-size:1rem;max-width:24rem}
+.founder-sign{font-family:"IBM Plex Mono",monospace;font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--lime)}
+.founder-chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.founder-chips span{font-family:"IBM Plex Mono",monospace;font-size:.7rem;font-weight:600;padding:.35rem .7rem;border-radius:999px;border:1px solid var(--deep-line);color:var(--on-deep-muted)}
+.owner h2{font-size:clamp(1.9rem,4vw,2.7rem);font-weight:800;margin:.9rem 0 .9rem}
+.owner>p,.owner .lead{color:var(--muted);font-size:1.08rem}
+.owner-points{list-style:none;margin:1.6rem 0 0;padding:0;display:grid;gap:1rem}
+.owner-points li{display:flex;gap:.85rem}
+.owner-points svg{width:24px;height:24px;color:var(--green);flex:none;margin-top:.1rem}
+.owner-points span{color:var(--muted)}
+.owner-points b{color:var(--ink)}
+
+/* faq */
+.faq{max-width:820px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:16px;margin-bottom:.7rem;overflow:hidden}
+summary{cursor:pointer;font-weight:700;font-size:1.05rem;padding:1.15rem 1.4rem;min-height:52px;display:flex;justify-content:space-between;align-items:center;gap:1rem;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:"Bricolage Grotesque",sans-serif;font-size:1.5rem;color:var(--green);flex:none;line-height:1}
+details[open] summary::after{content:"–"}
+details .answer{padding:0 1.4rem 1.3rem;color:var(--muted)}
+
+/* cta final */
+.final{background:radial-gradient(800px 420px at 50% -20%,rgba(37,211,102,.3),transparent 60%),linear-gradient(160deg,var(--deep2),var(--deep));color:var(--on-deep);border-radius:32px;padding:3.6rem 2rem;text-align:center}
+.final h2{font-size:clamp(2rem,5vw,3.3rem);font-weight:800;max-width:46rem;margin:0 auto 1rem}
+.final h2 .hl{color:var(--lime)}
+.final p{color:var(--on-deep-muted);font-size:1.12rem;max-width:36rem;margin:0 auto 2rem}
+.final .steps-mini{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1.8rem;margin-top:1.8rem;font-size:.92rem;color:var(--on-deep-muted);font-weight:600}
+footer{padding:2.6rem 0 3rem;color:var(--muted);font-size:.88rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
+footer p{max-width:44rem}
+
+/* sticky mobile cta */
+.sticky-cta{display:none}
+
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:1fr;gap:2.8rem;padding-top:2rem}
+  .leaks,.steps{grid-template-columns:1fr 1fr}
+  .plans{grid-template-columns:1fr;max-width:520px}
+  .calc,.receive-grid,.owner{grid-template-columns:1fr}
+  .nav-links a:not(.btn){display:none}
+}
+@media (max-width:620px){
+  .brand{font-size:1.12rem;gap:.55rem}
+  .brand-mark{width:38px;height:38px;border-radius:11px}
+  .brand-mark svg{width:22px;height:22px}
+  .brand small{font-size:.54rem;letter-spacing:.12em}
+  .nav-cta-full{display:none}
+  .nav .btn{padding:.6rem 1rem}
+  section{padding:3.4rem 0}
+  .leaks,.steps,.vs{grid-template-columns:1fr}
+  .calc{padding:1.8rem 1.4rem}
+  .float-1{left:0;top:-18px}
+  .float-2{right:0;bottom:-16px}
+  .phone-stage{margin:1.2rem 0}
+  .hero-ctas{flex-direction:column}
+  .hero-ctas .btn{width:100%}
+  .sheet th:nth-child(3),.sheet td:nth-child(3){display:none}
+  .sticky-cta{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:50;background:rgba(6,21,13,.92);backdrop-filter:blur(8px);border:1px solid var(--deep-line);border-radius:999px;padding:8px;gap:8px;align-items:center}
+  .sticky-cta .info{color:#fff;font-weight:800;font-size:.9rem;padding-left:.8rem;line-height:1.15}
+  .sticky-cta .info small{display:block;color:var(--lime);font-weight:600;font-size:.72rem}
+  .sticky-cta .btn{flex:1;min-height:50px}
+  body{padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+/* ============================================================
+   ANIMAÇÕES — 60fps: apenas transform e opacity (GPU).
+   Sensação alvo: calma, confiança e controle. Nada piscante.
+   ============================================================ */
+:root{--ease-out:cubic-bezier(.22,1,.36,1);--ease-soft:cubic-bezier(.4,0,.2,1)}
+html{scroll-padding-top:24px}
+::selection{background:var(--lime);color:#04150a}
+a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--lime);outline-offset:3px;border-radius:8px}
+
+/* brilho ambiente respirando devagar atrás do hero e do CTA final */
+.hero{position:relative}
+.hero .wrap{position:relative;z-index:1}
+.hero::before,.final::before{content:"";position:absolute;width:560px;height:560px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(37,211,102,.30),rgba(37,211,102,0) 65%);opacity:.55;will-change:transform,opacity}
+.hero::before{right:-160px;top:-220px}
+.final{position:relative;overflow:hidden}
+.final::before{left:50%;top:-340px;margin-left:-280px}
+.final>*{position:relative;z-index:1}
+.js-anim .hero::before,.js-anim .final::before{animation:ambientDrift 16s ease-in-out infinite alternate}
+@keyframes ambientDrift{from{transform:translate3d(0,0,0) scale(1);opacity:.45}to{transform:translate3d(-70px,50px,0) scale(1.18);opacity:.7}}
+
+/* entrada do hero: cascata calma, uma vez só */
+@keyframes riseIn{from{opacity:0;transform:translate3d(0,26px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes dropIn{from{opacity:0;transform:translate3d(0,-14px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+.js-anim .nav{animation:dropIn .8s var(--ease-out) both}
+.js-anim .hero-grid>div:first-child>*{animation:riseIn .85s var(--ease-out) both}
+.js-anim .hero-grid>div:first-child>*:nth-child(1){animation-delay:.05s}
+.js-anim .hero-grid>div:first-child>*:nth-child(2){animation-delay:.16s}
+.js-anim .hero-grid>div:first-child>*:nth-child(3){animation-delay:.30s}
+.js-anim .hero-grid>div:first-child>*:nth-child(4){animation-delay:.44s}
+.js-anim .hero-grid>div:first-child>*:nth-child(5){animation-delay:.58s}
+.js-anim .phone-stage{animation:riseIn .95s var(--ease-out) .35s both}
+
+/* celular flutuando de leve; cards entram e ficam (parallax natural) */
+.js-anim .phone{animation:phoneFloat 7s ease-in-out infinite alternate;will-change:transform}
+@keyframes phoneFloat{from{transform:rotate(1.5deg) translate3d(0,0,0)}to{transform:rotate(1deg) translate3d(0,-10px,0)}}
+.float-card{transition:opacity .8s var(--ease-out),transform .8s var(--ease-out)}
+.js-anim .phone-stage:not(.play) .float-1{opacity:0;transform:translate3d(0,18px,0) rotate(-3deg)}
+.js-anim .phone-stage:not(.play) .float-2{opacity:0;transform:translate3d(0,18px,0) rotate(2.5deg)}
+.js-anim .phone-stage.play .float-1{transition-delay:.70s}
+.js-anim .phone-stage.play .float-2{transition-delay:.92s}
+
+/* conversa surgindo em sequência calma, como conversa de verdade */
+.bubble{transition:opacity .55s var(--ease-out),transform .55s var(--ease-out)}
+.js-anim .phone-stage:not(.play) .bubble{opacity:0;transform:translate3d(0,12px,0) scale(.96)}
+.js-anim .phone-stage.play .bubble:nth-child(1){transition-delay:.15s}
+.js-anim .phone-stage.play .bubble:nth-child(2){transition-delay:.52s}
+.js-anim .phone-stage.play .bubble:nth-child(3){transition-delay:.89s}
+.js-anim .phone-stage.play .bubble:nth-child(4){transition-delay:1.32s}
+.tag{transition:opacity .5s var(--ease-out),transform .5s var(--ease-out)}
+.js-anim .phone-stage:not(.play) .tag{opacity:.22;transform:scale(.92)}
+.js-anim .phone-stage.play .tag:nth-child(1){transition-delay:1.62s}
+.js-anim .phone-stage.play .tag:nth-child(2){transition-delay:1.78s}
+.js-anim .phone-stage.play .tag:nth-child(3){transition-delay:1.94s}
+
+/* ponto "online" e selo do card pulsando suave (só opacity/scale) */
+.phone-head small::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green-bright);margin-right:.4rem;vertical-align:1px}
+.js-anim .phone-head small::before,.js-anim .float-card .dot{animation:softPulse 2.6s ease-in-out infinite}
+@keyframes softPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.78)}}
+
+/* revelação das seções ao rolar: uma vez só, via IntersectionObserver */
+.js-anim :is(.sec-head,.leak,.calc,.step,.check-list li,.sheet,.vs-card,.plan,.entry,.photo-slot,.owner>div:last-child,.faq details,.final){opacity:0;transform:translate3d(0,24px,0);transition:opacity .75s var(--ease-out),transform .75s var(--ease-out)}
+.js-anim :is(.sec-head,.leak,.calc,.step,.check-list li,.sheet,.vs-card,.plan,.entry,.photo-slot,.owner>div:last-child,.faq details,.final).is-in{opacity:1;transform:translate3d(0,0,0)}
+.js-anim :is(.leak,.step,.check-list li,.sheet,.vs-card,.plan,.entry,.photo-slot).rv-done{transition-duration:.38s}
+
+/* botões: sobem de leve, brilho atravessa, toque macio */
+.btn{position:relative;overflow:hidden;transition:transform .32s var(--ease-out),background .25s var(--ease-soft),color .25s var(--ease-soft)}
+.btn::after{content:"";position:absolute;top:0;bottom:0;left:0;width:55%;pointer-events:none;background:linear-gradient(105deg,transparent,rgba(255,255,255,.45),transparent);transform:translate3d(-190%,0,0) skewX(-18deg);transition:transform .75s var(--ease-out)}
+.btn:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){
+  .btn:hover{transform:translate3d(0,-2px,0)}
+  .btn:hover::after{transform:translate3d(320%,0,0) skewX(-18deg)}
+  .btn:active{transform:scale(.97)}
+  :is(.leak,.step,.check-list li,.sheet,.vs-card,.plan,.entry,.photo-slot):hover,
+  .js-anim :is(.leak,.step,.check-list li,.sheet,.vs-card,.plan,.entry,.photo-slot).is-in:hover{transform:translate3d(0,-5px,0)}
+  .check-list li:hover svg{transform:scale(1.16) rotate(-5deg)}
+  .step:hover::before{transform:translate3d(0,-3px,0)}
+}
+.check-list svg{transition:transform .35s var(--ease-out)}
+.step::before{transition:transform .38s var(--ease-out)}
+.leak,.step,.check-list li,.sheet,.vs-card,.plan,.entry,.photo-slot{transition:transform .38s var(--ease-out)}
+
+/* navegação: sublinhado que desliza */
+.nav-links a:not(.btn){position:relative}
+.nav-links a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;border-radius:2px;background:var(--lime);transform:scaleX(0);transform-origin:left;transition:transform .38s var(--ease-out)}
+.nav-links a:not(.btn):hover::after,.nav-links a:not(.btn):focus-visible::after{transform:scaleX(1)}
+
+/* calculadora: número conta no JS (rAF); aqui só o respiro do valor */
+.calc-result .value{will-change:contents}
+.field input[type=range]{transition:opacity .25s var(--ease-soft)}
+.field input[type=range]:active{opacity:.85}
+
+/* FAQ: + gira virando ×, resposta entra deslizando */
+summary::after{transition:transform .38s var(--ease-out)}
+details[open] summary::after{content:"+";transform:rotate(45deg)}
+.js-anim details[open] .answer{animation:answerIn .45s var(--ease-out) both}
+@keyframes answerIn{from{opacity:0;transform:translate3d(0,-8px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+
+/* CTA fixo do celular entra deslizando de baixo */
+.js-anim .sticky-cta{animation:riseIn .7s var(--ease-out) .9s both}
+
+/* quem prefere menos movimento: tudo parado e visível */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js-anim :is(.sec-head,.leak,.calc,.step,.check-list li,.sheet,.vs-card,.plan,.entry,.photo-slot,.owner>div:last-child,.faq details,.final),
+  .js-anim .phone-stage:not(.play) :is(.bubble,.tag,.float-card){opacity:1!important;transform:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav" aria-label="Navegação principal">
+      <a class="brand" href="#" aria-label="IconChat Empresa — início">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><path d="m9 12 2 2 4-4"/></svg></span>
+        <span>IconChat <em>Empresa</em><small>Especialista em WhatsApp para empresas</small></span>
+      </a>
+      <div class="nav-links">
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#planos">Planos</a>
+        <a href="#duvidas">Dúvidas</a>
+        <a class="btn btn-primary" href="https://www.instagram.com/" target="_blank" rel="noopener"><span class="nav-cta-full">Chamar no&nbsp;</span>Direct</a>
+      </div>
+    </nav>
+
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">IconChat Empresa · especialista em WhatsApp</p>
+        <h1>Cliente pediu preço. Depois <span class="strike">sumiu</span>. A gente <span class="hl">recupera</span> esse orçamento.</h1>
+        <p class="hero-sub">O RecuperaZap, sistema da <strong>IconChat Empresa</strong>, organiza o WhatsApp da sua empresa com <strong>etiquetas, respostas rápidas e uma sequência de recuperação nos dias 1, 3 e 7</strong> — para nenhum orçamento morrer por esquecimento.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="https://www.instagram.com/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg>
+            Chamar no direct
+          </a>
+          <a class="btn btn-ghost" href="#planos">Ver planos e preços</a>
+        </div>
+        <div class="hero-proof">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Implantação em 48h</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Sem robô, sem spam</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Feito para empresa local</span>
+        </div>
+      </div>
+
+      <div class="phone-stage" aria-label="Exemplo ilustrativo de conversa e etiquetas de recuperação">
+        <div class="float-card float-1"><span class="dot"></span>Orçamento parado<b>Recuperar hoje</b><div class="timeline"><span>Dia 1</span><span>Dia 3</span><span>Dia 7</span></div></div>
+        <div class="phone" aria-hidden="true">
+          <div class="phone-screen">
+            <div class="phone-head">
+              <span class="avatar">S</span>
+              <span><b>Sua empresa</b><small>online agora</small></span>
+            </div>
+            <div class="chat">
+              <div class="bubble b-in">Oi! Quanto fica pra fazer o serviço essa semana?<small>09:41</small></div>
+              <div class="bubble b-out">Oi! Fica R$ 450 com material incluso. Posso reservar quinta de manhã pra você?<small>09:47 ✓✓</small></div>
+              <div class="bubble b-in">Vou pensar e te falo.<small>10:02</small></div>
+              <div class="bubble b-follow"><b>Dia 1 · recuperação:</b> “Oi! Passando só pra confirmar: quer que eu segure o horário de quinta pra você?”<small>pronta para enviar</small></div>
+            </div>
+            <div class="tag-row">
+              <span class="tag tag-a">Novo orçamento</span>
+              <span class="tag tag-b">Aguardando resposta</span>
+              <span class="tag tag-c">Recuperar hoje</span>
+            </div>
+          </div>
+        </div>
+        <div class="float-card float-2">Planilha de controle<b>Quanto está parado?</b>Valor em aberto visível, toda semana.</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- PROBLEMA -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">O problema</p>
+        <h2>Você não perde venda por preço. Perde por esquecimento.</h2>
+        <p>Na maioria das empresas locais, o orçamento morre em silêncio: ninguém chama de novo, ninguém sabe quanto dinheiro está parado e a conversa some no meio de outras cem.</p>
+      </div>
+      <div class="leaks">
+        <article class="leak">
+          <span class="num">VAZAMENTO 01</span>
+          <h3>O cliente some e ninguém volta</h3>
+          <p>Ele pediu preço, disse “vou pensar” e a conversa ficou por isso mesmo. Sem um próximo toque marcado, a venda esfria.</p>
+          <p class="scene">“Achei que ele ia chamar de volta…”</p>
+        </article>
+        <article class="leak">
+          <span class="num">VAZAMENTO 02</span>
+          <h3>Tudo misturado na mesma caixa</h3>
+          <p>Orçamento novo, cliente antigo, fornecedor e família — tudo junto. Sem etiquetas, não dá pra saber quem precisa de resposta hoje.</p>
+          <p class="scene">“Cadê aquela conversa do orçamento de terça?”</p>
+        </article>
+        <article class="leak">
+          <span class="num">VAZAMENTO 03</span>
+          <h3>Ninguém sabe o tamanho do buraco</h3>
+          <p>Sem uma lista simples de orçamentos em aberto, a empresa não enxerga quanto dinheiro está parado esperando um retorno.</p>
+          <p class="scene">“Quanto a gente tem de orçamento aberto? Não sei.”</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALCULADORA -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="calc">
+        <div>
+          <p class="eyebrow">Faça a conta</p>
+          <h2>Quanto dinheiro está parado nos seus orçamentos?</h2>
+          <p>Ajuste os valores com a realidade da sua empresa. O resultado é uma estimativa do valor em aberto — não é promessa de venda, é o tamanho do que hoje ninguém está acompanhando.</p>
+          <div class="calc-result" style="margin-top:1.6rem">
+            <small>Valor estimado parado por mês</small>
+            <div class="value" id="calcValue">R$ 6.000</div>
+            <p id="calcText">São cerca de 12 orçamentos sem retorno por mês esperando um próximo toque.</p>
+          </div>
+        </div>
+        <div class="calc-fields">
+          <div class="field">
+            <label for="qtd">Orçamentos pedidos por mês <output id="qtdOut">40</output></label>
+            <input type="range" id="qtd" min="5" max="300" step="5" value="40">
+          </div>
+          <div class="field">
+            <label for="ticket">Valor médio do orçamento <output id="ticketOut">R$ 500</output></label>
+            <input type="range" id="ticket" min="50" max="5000" step="50" value="500">
+          </div>
+          <div class="field">
+            <label for="some">Clientes que somem sem responder <output id="someOut">30%</output></label>
+            <input type="range" id="some" min="5" max="90" step="5" value="30">
+          </div>
+          <a class="btn btn-primary" href="https://www.instagram.com/" target="_blank" rel="noopener">Quero recuperar esses orçamentos</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section id="como-funciona" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Como funciona</p>
+        <h2>Do diagnóstico ao primeiro retorno em 48 horas</h2>
+        <p>Você não precisa trocar de número, instalar sistema complicado nem virar especialista em tecnologia. A gente monta, você só usa.</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>Diagnóstico rápido</h3>
+          <p>Conversamos pelo direct e entendemos onde seus orçamentos estão morrendo: demora na resposta, falta de retorno ou bagunça nas conversas.</p>
+          <span class="when">Dia 0 · pelo direct</span>
+        </article>
+        <article class="step">
+          <h3>Montagem do funil</h3>
+          <p>Criamos as etiquetas do WhatsApp Business, as respostas rápidas com os dados reais da sua empresa e o catálogo organizado.</p>
+          <span class="when">Em até 48h</span>
+        </article>
+        <article class="step">
+          <h3>Sequência de recuperação</h3>
+          <p>Mensagens prontas e educadas para os dias 1, 3 e 7 após o orçamento. Você revisa e envia — sem robô e sem virar spam.</p>
+          <span class="when">Dias 1 · 3 · 7</span>
+        </article>
+        <article class="step">
+          <h3>Controle na planilha</h3>
+          <p>Uma planilha simples mostra cada orçamento em aberto, o valor e o próximo toque. Você enxerga o dinheiro parado toda semana.</p>
+          <span class="when">Rotina semanal</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- O QUE RECEBE -->
+  <section style="padding-top:0">
+    <div class="wrap receive-grid">
+      <div>
+        <div class="sec-head" style="margin-bottom:1.8rem">
+          <p class="eyebrow">O que você recebe</p>
+          <h2>Tudo montado, pronto para usar</h2>
+          <p>Nada de curso para assistir depois. A implantação entrega o sistema funcionando no WhatsApp que sua empresa já usa.</p>
+        </div>
+        <ul class="check-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Diagnóstico dos orçamentos</b><span>Onde as conversas estão travando hoje.</span></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Funil de etiquetas</b><span>Novo orçamento, aguardando, recuperar hoje, fechado.</span></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Respostas rápidas</b><span>Preço, prazo, pagamento e localização com seus dados reais.</span></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Follow-up dia 1, 3 e 7</b><span>Mensagens de recuperação escritas para o seu ramo.</span></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Planilha de orçamentos parados</b><span>Valor em aberto e próximo toque, sempre visíveis.</span></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Catálogo organizado + reativação</b><span>Produtos e serviços no catálogo e mensagem para cliente antigo.</span></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Treinamento rápido</b><span>Você e sua equipe aprendem a rotina em uma conversa.</span></span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="sheet" aria-label="Exemplo ilustrativo da planilha de orçamentos parados">
+          <div class="sheet-head"><b>Orçamentos em aberto</b><span>EXEMPLO ILUSTRATIVO</span></div>
+          <table>
+            <thead><tr><th>Cliente</th><th>Valor</th><th>Parado há</th><th>Próximo toque</th></tr></thead>
+            <tbody>
+              <tr><td>Orçamento · serviço</td><td>R$ 450</td><td>1 dia</td><td><span class="pill pill-today">Hoje · dia 1</span></td></tr>
+              <tr><td>Orçamento · instalação</td><td>R$ 1.200</td><td>3 dias</td><td><span class="pill pill-today">Hoje · dia 3</span></td></tr>
+              <tr><td>Orçamento · pacote</td><td>R$ 780</td><td>6 dias</td><td><span class="pill pill-wait">Amanhã · dia 7</span></td></tr>
+              <tr><td>Orçamento · manutenção</td><td>R$ 320</td><td>2 dias</td><td><span class="pill pill-done">Aguardando</span></td></tr>
+            </tbody>
+          </table>
+          <p class="sheet-foot">Total em aberto neste exemplo: <b>R$ 2.750</b> — dinheiro que só volta se alguém chamar de novo.</p>
+        </div>
+        <div class="vs" style="margin-top:1.1rem;grid-template-columns:1fr">
+          <div class="vs-card after">
+            <h3>Com o RecuperaZap da IconChat</h3>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Cada orçamento tem etiqueta</b> e próximo passo definido.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Retorno marcado</b> nos dias 1, 3 e 7, sem constranger o cliente.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Valor parado visível</b> na planilha, toda semana.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANOS -->
+  <section id="planos" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Planos</p>
+        <h2>Preço fechado, sem surpresa</h2>
+        <p>Implantação única, entregue em 48h. A manutenção é opcional — o sistema continua seu mesmo se você não quiser seguir com ela.</p>
+      </div>
+      <div class="plans">
+        <article class="plan featured">
+          <span class="badge">Recomendado para começar</span>
+          <h3>Start</h3>
+          <p class="desc">O sistema completo de recuperação de orçamentos no seu WhatsApp.</p>
+          <div class="price"><span class="cur">R$</span><span class="amt">197</span><span class="per">implantação única</span></div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Diagnóstico de onde os orçamentos morrem</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Funil de etiquetas no WhatsApp Business</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Respostas rápidas com seus dados reais</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Follow-up dia 1, 3 e 7 sem virar spam</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Planilha de orçamentos parados</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Catálogo organizado + reativação de cliente antigo</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Treinamento rápido da rotina</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Entrega em 48h</li>
+          </ul>
+          <a class="btn btn-primary" href="https://pay.kiwify.com.br/2Rc27gR" target="_blank" rel="noopener">Quero o Start — R$ 197</a>
+          <a class="direct-alt" href="https://www.instagram.com/" target="_blank" rel="noopener">Prefere falar antes? Chamar no direct</a>
+        </article>
+
+        <article class="plan">
+          <h3>Pro</h3>
+          <p class="desc">Start completo + presença profissional para o cliente confiar antes de pedir preço.</p>
+          <div class="price"><span class="cur">R$</span><span class="amt">397</span><span class="per">implantação única</span></div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Tudo do plano Start</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Site one-page da sua empresa</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Instagram organizado: bio, destaques e link</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Botão direto do site para o seu WhatsApp</li>
+          </ul>
+          <a class="btn btn-dark" href="https://www.instagram.com/" target="_blank" rel="noopener">Quero o Pro — chamar no direct</a>
+        </article>
+
+        <article class="plan">
+          <h3>Manutenção</h3>
+          <p class="desc">Acompanhamento mensal opcional para o sistema não cair no esquecimento.</p>
+          <div class="price"><span class="cur">R$</span><span class="amt">49–99</span><span class="per">por mês · opcional</span></div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Revisão mensal dos orçamentos em aberto</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Ajuste de mensagens e respostas rápidas</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Suporte pelo direct em horário comercial</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Cancele quando quiser, sem multa</li>
+          </ul>
+          <a class="btn btn-dark" href="https://www.instagram.com/" target="_blank" rel="noopener">Perguntar no direct</a>
+        </article>
+      </div>
+      <p class="plan-note">Pagamento do Start pelo checkout seguro; início da implantação combinado após a confirmação. Domínio próprio (.com.br) é registro do cliente e não está incluso nos planos — orientamos o passo a passo sem custo extra.</p>
+
+      <div class="entry">
+        <div>
+          <b>Quer começar menor? Vende no Zap — R$ 19,90</b>
+          <p>Produto de entrada com mensagens prontas para atendimento e vendas no WhatsApp. Bom para testar antes da implantação completa.</p>
+        </div>
+        <a class="btn btn-dark" href="https://pay.kiwify.com.br/7ZluUQl" target="_blank" rel="noopener">Ver o Vende no Zap</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUEM IMPLANTA -->
+  <section style="padding-top:0">
+    <div class="wrap owner">
+      <div class="photo-slot">
+        <div class="founder-top">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <span>IconChat <em>Empresa</em></span>
+        </div>
+        <p class="founder-quote">Empresa criada por um <span class="hl">jovem empreendedor</span>, para empresas de verdade.</p>
+        <p>A IconChat nasceu da prática: organizar o WhatsApp de quem vende todo dia e não pode perder orçamento por esquecimento.</p>
+        <div>
+          <p class="founder-sign">Fundador · IconChat Empresa</p>
+          <div class="founder-chips" style="margin-top:.9rem">
+            <span>Atendimento humano</span>
+            <span>Empresa brasileira</span>
+            <span>Especialista em WhatsApp</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p class="eyebrow">Quem implanta · IconChat Empresa</p>
+        <h2>Especialista em WhatsApp, atendimento direto e sem enrolação</h2>
+        <p class="lead">A IconChat Empresa foi criada por um jovem empreendedor e é tocada por gente de verdade: você fala direto com quem implanta, do diagnóstico à entrega. Nada de agência distante ou suporte que some depois do pagamento.</p>
+        <ul class="owner-points">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span><b>Conversa antes da venda.</b> <span>Primeiro entendemos sua empresa no direct; só depois você decide.</span></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span><b>Prazo claro de 48h.</b> <span>Implantação com começo, meio e entrega combinados.</span></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span><b>Sem promessa milagrosa.</b> <span>Organizamos o processo de retorno; quem fecha a venda é a sua empresa, com o cliente certo na hora certa.</span></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="duvidas" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Dúvidas frequentes</p>
+        <h2>Perguntas de quem está decidindo</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Preciso trocar de número ou de aparelho?</summary>
+          <p class="answer">Não. O RecuperaZap, da IconChat Empresa, usa o WhatsApp Business no número que sua empresa já usa. Se você ainda usa o WhatsApp comum, orientamos a migração gratuita para a versão Business, que é onde ficam etiquetas, catálogo e respostas rápidas.</p>
+        </details>
+        <details>
+          <summary>Isso é um robô que manda mensagem automática?</summary>
+          <p class="answer">Não. Não usamos automação de disparo nem robôs — isso irrita cliente e pode bloquear seu número. As mensagens ficam prontas e organizadas; quem revisa e envia é você ou sua equipe, em segundos.</p>
+        </details>
+        <details>
+          <summary>Em quanto tempo fica pronto?</summary>
+          <p class="answer">A implantação do Start é entregue em até 48h após o diagnóstico e o envio das informações da empresa (preços, horários, formas de pagamento). O Pro, com site e Instagram, tem prazo combinado no direct.</p>
+        </details>
+        <details>
+          <summary>Vocês garantem que vou vender mais?</summary>
+          <p class="answer">Ninguém honesto garante venda. O que entregamos é o processo que hoje falta: nenhum orçamento esquecido, retorno marcado nos dias 1, 3 e 7 e o valor parado visível na planilha. Com o processo rodando, sua empresa para de perder venda por esquecimento.</p>
+        </details>
+        <details>
+          <summary>O site do plano Pro inclui domínio .com.br?</summary>
+          <p class="answer">O domínio próprio é um registro no nome da sua empresa, pago diretamente ao registrador — não existe domínio .com.br gratuito de forma permanente, e desconfie de quem promete isso. No Pro, deixamos o site pronto e orientamos o registro e a conexão do domínio sem custo extra de serviço.</p>
+        </details>
+        <details>
+          <summary>A manutenção é obrigatória?</summary>
+          <p class="answer">Não. A implantação é única e o sistema fica seu. A manutenção de R$ 49–99/mês é opcional, para quem quer revisão mensal dos orçamentos e ajustes contínuos. Pode cancelar quando quiser.</p>
+        </details>
+        <details>
+          <summary>Como começo?</summary>
+          <p class="answer">Chame no direct do Instagram e conte como sua empresa atende hoje. Fazemos o diagnóstico rápido, confirmamos o plano ideal e combinamos pagamento e início da implantação por lá.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="final">
+        <h2>Seu próximo cliente já pediu preço. <span class="hl">Não deixe ele sumir.</span></h2>
+        <p>Chame a IconChat Empresa no direct, conte como sua empresa atende hoje e receba o diagnóstico dos seus orçamentos parados.</p>
+        <a class="btn btn-primary" href="https://www.instagram.com/" target="_blank" rel="noopener" style="min-height:58px;padding-inline:2.2rem;font-size:1.08rem">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg>
+          Chamar no direct agora
+        </a>
+        <div class="steps-mini">
+          <span>1 · Diagnóstico no direct</span>
+          <span>2 · Implantação em 48h</span>
+          <span>3 · Retornos dia 1, 3 e 7 rodando</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>© 2026 IconChat Empresa</b> — empresa brasileira criada por um jovem empreendedor, especialista em WhatsApp para empresas. RecuperaZap é o sistema da IconChat para recuperar orçamentos parados.</p>
+    <p>Serviço independente, sem afiliação com WhatsApp, Meta ou Instagram. Os exemplos de conversa e planilha desta página são ilustrativos. Resultados dependem da operação de cada empresa.</p>
+  </div>
+</footer>
+
+<div class="sticky-cta">
+  <span class="info">Start R$ 197<small>IconChat Empresa · 48h</small></span>
+  <a class="btn btn-primary" href="https://www.instagram.com/" target="_blank" rel="noopener">Chamar no direct</a>
+</div>
+
+<script>
+(function(){
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* conversa do hero: mensagens e etiquetas em sequência calma */
+  var stage=document.querySelector('.phone-stage');
+  if(stage){
+    if(reduced){ stage.classList.add('play'); }
+    else{ window.requestAnimationFrame(function(){ setTimeout(function(){ stage.classList.add('play'); },250); }); }
+  }
+
+  /* seções reveladas ao rolar, uma vez só, com cascata entre irmãos */
+  var targets=Array.prototype.slice.call(document.querySelectorAll(
+    '.sec-head,.leak,.calc,.step,.check-list li,.sheet,.vs-card,.plan,.entry,.photo-slot,.owner>div:last-child,.faq details,.final'));
+  targets.forEach(function(el){ el.classList.add('rv'); });
+  function reveal(el){
+    var siblings=Array.prototype.slice.call(el.parentElement.children).filter(function(c){ return c.classList.contains('rv'); });
+    var delay=reduced?0:Math.min(siblings.indexOf(el),5)*90;
+    el.style.transitionDelay=delay+'ms';
+    el.classList.add('is-in');
+    setTimeout(function(){ el.classList.add('rv-done'); el.style.transitionDelay='0ms'; },delay+820);
+  }
+  if(reduced||!('IntersectionObserver' in window)){
+    targets.forEach(reveal);
+  }else{
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){ reveal(entry.target); io.unobserve(entry.target); }
+      });
+    },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    targets.forEach(function(el){ io.observe(el); });
+  }
+
+  /* calculadora: valor conta suavemente com requestAnimationFrame */
+  var qtd=document.getElementById('qtd'), ticket=document.getElementById('ticket'), some=document.getElementById('some');
+  var qtdOut=document.getElementById('qtdOut'), ticketOut=document.getElementById('ticketOut'), someOut=document.getElementById('someOut');
+  var value=document.getElementById('calcValue'), text=document.getElementById('calcText');
+  function brl(n){ return Math.round(n).toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0}); }
+  var displayed=0, rafId=null, interacted=false;
+  function countTo(target,duration){
+    if(rafId) cancelAnimationFrame(rafId);
+    if(reduced||duration<=0){ displayed=target; value.textContent=brl(target); return; }
+    var from=displayed, start=null;
+    function frame(ts){
+      if(start===null) start=ts;
+      var p=Math.min((ts-start)/duration,1);
+      var eased=1-Math.pow(1-p,3);
+      displayed=from+(target-from)*eased;
+      value.textContent=brl(displayed);
+      if(p<1){ rafId=requestAnimationFrame(frame); }
+      else{ displayed=target; value.textContent=brl(target); rafId=null; }
+    }
+    rafId=requestAnimationFrame(frame);
+  }
+  function targetValue(){
+    var parados=Math.round((+qtd.value)*(+some.value)/100);
+    return {parados:parados,total:parados*(+ticket.value)};
+  }
+  function update(animate){
+    qtdOut.textContent=qtd.value;
+    ticketOut.textContent=brl(+ticket.value);
+    someOut.textContent=some.value+'%';
+    var r=targetValue();
+    text.textContent='São cerca de '+r.parados+(r.parados===1?' orçamento':' orçamentos')+' sem retorno por mês esperando um próximo toque.';
+    countTo(r.total,animate?420:0);
+  }
+  [qtd,ticket,some].forEach(function(el){
+    el.addEventListener('input',function(){ interacted=true; update(true); });
+  });
+  update(false);
+
+  /* ao chegar na calculadora, o valor conta de zero uma única vez */
+  var calc=document.querySelector('.calc');
+  if(calc&&!reduced&&'IntersectionObserver' in window){
+    var calcIo=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          calcIo.unobserve(entry.target);
+          if(!interacted){ displayed=0; countTo(targetValue().total,1100); }
+        }
+      });
+    },{threshold:.35});
+    calcIo.observe(calc);
+  }
+})();
+</script>
+</body>
+</html>
